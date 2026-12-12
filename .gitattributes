@@ -1,0 +1,3 @@
+# The image generator is tooling, not what this repo is about.
+_src/** linguist-vendored
+*.svg linguist-generated
