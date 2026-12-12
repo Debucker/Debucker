@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="46" viewBox="0 0 184 46" role="img" aria-label="D-CRAFT.DEV">
+  <rect x="0.5" y="0.5" width="183" height="45" rx="4" fill="#F2A33A" stroke="#F2A33A"/>
+  <path d="M4 14 L14 4 M6.5 4 H14 V11.5" transform="translate(18 14)" fill="none" stroke="#0B0C0E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="28" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" letter-spacing="2.4" fill="#0B0C0E">D-CRAFT.DEV</text>
+</svg>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Debucker profile preview</title>
+<style>
+  body{margin:0;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+  .pane{padding:32px}
+  .dark{background:#0d1117;color:#e6edf3}.light{background:#fff;color:#1f2328}
+  .box{border:1px solid;border-radius:6px;padding:24px;max-width:860px}
+  .dark .box{border-color:#30363d}.light .box{border-color:#d0d7de}
+  h3{font-size:1.25em;margin:24px 0 16px;padding-bottom:.3em}
+  a{color:#4493f8}
+  table{border-collapse:collapse;width:100%}td{padding:6px 13px;border:1px solid}
+  .dark td{border-color:#30363d}.light td{border-color:#d0d7de}
+  img{max-width:100%}p>img{display:block}li{margin:.25em 0}
+  .label{font:12px monospace;opacity:.6;margin-bottom:8px}
+</style></head>
+<body><div class="wrap">
+<div class="pane light"><div class="label">GitHub light</div><div class="box" id="l"></div></div>
+<div class="pane dark"><div class="label">GitHub dark</div><div class="box" id="d"></div></div>
+</div>
+<script type="module">
+  const md = await (await fetch('../README.md')).text();
+  const inline = (t) => t
+    .replace(/\*\*\[([^\]]+)\]\(([^)]+)\)\*\*/g, '<strong><a href="$2">$1</a></strong>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  const render = () => {
+    const blocks = md.replace(/src="assets\//g, 'src="../assets/').split(/\n\s*\n/);
+    return blocks.map((b) => {
+      b = b.trim();
+      if (b.startsWith('### ')) return '<h3>' + b.slice(4) + '</h3>';
+      if (b.startsWith('- ')) return '<ul>' + b.split(/\n(?=- )/).map((li) => '<li>' + inline(li.slice(2)) + '</li>').join('') + '</ul>';
+      if (b.startsWith('<')) return '<p>' + b + '</p>';
+      return '<p>' + inline(b) + '</p>';
+    }).join('\n');
+  };
+  document.getElementById('l').innerHTML = render();
+  document.getElementById('d').innerHTML = render();
+</script>
+</body></html>
